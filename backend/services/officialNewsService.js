@@ -30,7 +30,7 @@ const SOURCES = [
   {
     key: 'BAONGHEAN',
     publisher: 'Báo Nghệ An',
-    indexUrl: 'https://baonghean.vn/the-thao/slna',
+    indexUrl: 'https://baonghean.vn/the-thao/slna/',
     hostnames: new Set(['baonghean.vn', 'www.baonghean.vn']),
     imageHostnames: new Set(['baonghean.vn', 'www.baonghean.vn']),
     articlePath: /^\/the-thao\/slna\/[^/]+/,
@@ -75,7 +75,8 @@ const fetchAllowedHtml = async (initialUrl, source) => {
       signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
       headers: {
         Accept: 'text/html,application/xhtml+xml',
-        'User-Agent': 'SLNA-Ticketing-KnowledgeBot/1.0 (+official-source-sync)',
+        'User-Agent': 'Mozilla/5.0 (compatible; SLNA-Ticketing/1.0; +https://veslnafc.xyz)',
+        'Accept-Language': 'vi-VN,vi;q=0.9,en;q=0.8',
       },
     });
     if (response.status >= 300 && response.status < 400) {
