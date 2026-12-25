@@ -348,14 +348,14 @@ const askChatbot = async (req, res) => {
       if (squad) aiGrounding = squadForAi(squad);
       contextType = 'official';
     } else if (intent === 'LATEST_NEWS') {
-      const preferredSource = /(slna|song lam)/.test(text) ? 'SLNAFC' : /(vleague|v-league|vpf)/.test(text) ? 'VPF' : null;
+      const preferredSource = /(bao nghe an|baonghean)/.test(text) ? 'BAONGHEAN' : /(slna|song lam)/.test(text) ? 'SLNAFC' : /(vleague|v-league|vpf)/.test(text) ? 'VPF' : null;
       const documents = await getLatestOfficialKnowledge(3, preferredSource);
       answer = answerFromOfficialDocuments(documents);
       sources = getSafeCitations(documents);
       aiGrounding = documentsForAi(documents);
       contextType = 'official';
     } else if (intent === 'OFFICIAL_SEARCH') {
-      const preferredSource = /(slna|song lam|clb)/.test(text) ? 'SLNAFC' : /(vleague|v-league|vpf)/.test(text) ? 'VPF' : null;
+      const preferredSource = /(bao nghe an|baonghean)/.test(text) ? 'BAONGHEAN' : /(slna|song lam|clb)/.test(text) ? 'SLNAFC' : /(vleague|v-league|vpf)/.test(text) ? 'VPF' : null;
       const documents = await searchOfficialKnowledge(question, 3, preferredSource);
       answer = answerFromOfficialDocuments(documents);
       sources = getSafeCitations(documents);

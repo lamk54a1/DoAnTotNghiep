@@ -27,6 +27,14 @@ const SOURCES = [
     imageHostnames: new Set(['vpf.vn', 'www.vpf.vn']),
     articlePath: /^\/tin-tuc\//,
   },
+  {
+    key: 'BAONGHEAN',
+    publisher: 'Báo Nghệ An',
+    indexUrl: 'https://baonghean.vn/the-thao/slna',
+    hostnames: new Set(['baonghean.vn', 'www.baonghean.vn']),
+    imageHostnames: new Set(['baonghean.vn', 'www.baonghean.vn']),
+    articlePath: /^\/the-thao\/slna\/[^/]+/,
+  },
 ];
 
 const compactText = (value) => String(value || '').replace(/\s+/g, ' ').trim();
@@ -148,6 +156,7 @@ const parseArticle = (html, requestedUrl, source) => {
     : $('.entry-content, .post-content, .single-content, main').first();
   const content = compactText(contentElement.length ? contentElement.text() : paragraphs.join(' ')).slice(0, MAX_ARTICLE_CONTENT);
   if (title.length < 8 || content.length < 40) return null;
+  if (source.key === 'BAONGHEAN' && !/(slna|sông lam nghệ an|song lam nghe an)/i.test(`${title} ${summary} ${content}`)) return null;
   const imageCandidate = $('meta[property="og:image"]').attr('content')
     || $('meta[name="twitter:image"]').attr('content')
     || $('article img').first().attr('data-src')

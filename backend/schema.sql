@@ -194,7 +194,7 @@ VALUES ('home_banner_image', '')
 ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO knowledge_sources (source_key, publisher, base_url)
-VALUES ('SLNAFC', 'SLNAFC', 'https://slnafc.com'), ('VPF', 'VPF', 'https://vpf.vn')
+VALUES ('SLNAFC', 'SLNAFC', 'https://slnafc.com'), ('VPF', 'VPF', 'https://vpf.vn'), ('BAONGHEAN', 'Báo Nghệ An', 'https://baonghean.vn/the-thao/slna')
 ON CONFLICT (source_key) DO UPDATE
 SET publisher = EXCLUDED.publisher, base_url = EXCLUDED.base_url, updated_at = NOW();
 

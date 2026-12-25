@@ -33,7 +33,8 @@ CREATE INDEX IF NOT EXISTS knowledge_documents_search_idx
 INSERT INTO knowledge_sources (source_key, publisher, base_url)
 VALUES
   ('SLNAFC', 'SLNAFC', 'https://slnafc.com'),
-  ('VPF', 'VPF', 'https://vpf.vn')
+  ('VPF', 'VPF', 'https://vpf.vn'),
+  ('BAONGHEAN', 'Báo Nghệ An', 'https://baonghean.vn/the-thao/slna')
 ON CONFLICT (source_key) DO UPDATE
 SET publisher = EXCLUDED.publisher,
     base_url = EXCLUDED.base_url,

@@ -81,8 +81,8 @@ export default function NewsPage() {
       const response = await axiosClient.get<NewsResponse>(`/news?page=${requestedPage}&limit=9`);
       setData(response);
     } catch (requestError) {
-      console.error('Không thể tải tin SLNAFC:', requestError);
-      setError('Chưa thể tải tin từ SLNAFC. Vui lòng thử lại sau.');
+      console.error('Không thể tải tin SLNAFC/Báo Nghệ An:', requestError);
+      setError('Chưa thể tải tin từ các nguồn chính thức. Vui lòng thử lại sau.');
     } finally {
       setLoading(false);
     }
@@ -101,15 +101,15 @@ export default function NewsPage() {
 
   return (
     <StaticInfoPage
-      eyebrow="Nguồn chính thức SLNAFC"
+      eyebrow="Nguồn chính thức SLNAFC và Báo Nghệ An"
       title="Tin tức đội bóng"
-      description="Tin tức được đồng bộ từ website chính thức của Câu lạc bộ Sông Lam Nghệ An. Nhấn vào bài viết để xem nội dung đầy đủ tại SLNAFC."
+      description="Tin tức SLNA được đồng bộ từ website chính thức của CLB và chuyên mục SLNA của Báo Nghệ An. Nhấn vào bài viết để xem nội dung đầy đủ tại nguồn gốc."
     >
       <div className="mb-8 flex flex-col gap-3 rounded-2xl border border-blue-100 bg-white px-5 py-4 text-sm text-gray-600 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div>
           <span className="font-black text-[#003078]">Nguồn: </span>
           <a href={data?.source.baseUrl || 'https://slnafc.com'} target="_blank" rel="noopener noreferrer" className="font-bold text-[#0050b8] hover:underline">
-            {data?.source.publisher || 'SLNAFC'} ↗
+            {data?.source.publisher || 'SLNAFC và Báo Nghệ An'} ↗
           </a>
         </div>
         {data?.source.lastSyncedAt && (
@@ -145,7 +145,7 @@ export default function NewsPage() {
         <div className="rounded-2xl bg-white p-10 text-center shadow-sm">
           <p className="font-bold text-gray-600">Chưa có bài viết được đồng bộ.</p>
           <a href="https://slnafc.com/tin-tuc" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block font-black text-[#003078] hover:underline">
-            Xem tin trực tiếp tại SLNAFC ↗
+            Xem tin trực tiếp tại nguồn chính thức ↗
           </a>
         </div>
       )}
@@ -155,7 +155,7 @@ export default function NewsPage() {
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {data.items.map((article, index) => (
               <article key={article.id} className="group flex overflow-hidden rounded-2xl bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-                <a href={article.url} target="_blank" rel="noopener noreferrer" className="flex w-full flex-col" aria-label={`${article.title} - xem tại SLNAFC`}>
+                  <a href={article.url} target="_blank" rel="noopener noreferrer" className="flex w-full flex-col" aria-label={`${article.title} - xem tại ${article.publisher}`}>
                   <div className="relative h-52 overflow-hidden">
                     <ArticleImage article={article} priority={index < 3} />
                     <span className="absolute left-4 top-4 rounded-full bg-[#edbb00] px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#003078] shadow-sm">
@@ -168,7 +168,7 @@ export default function NewsPage() {
                     <p className="mt-4 line-clamp-3 text-sm leading-6 text-gray-500">
                       {article.summary || 'Xem nội dung chi tiết trên website chính thức của SLNAFC.'}
                     </p>
-                    <span className="mt-5 text-sm font-black text-[#003078]">Đọc tại SLNAFC →</span>
+                    <span className="mt-5 text-sm font-black text-[#003078]">Đọc tại {article.publisher} →</span>
                   </div>
                 </a>
               </article>
