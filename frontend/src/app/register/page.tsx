@@ -7,6 +7,7 @@ import dynamic from 'next/dynamic';
 import { IRegisterPayload } from '../../interfaces/IUser';
 import { useEffect, useState } from 'react';
 import SocialOAuthButtons from '../../components/Auth/SocialOAuthButtons';
+import { getApiErrorMessage } from '../../utils/apiError';
 
 function RegisterPage() {
   const router = useRouter();
@@ -39,10 +40,7 @@ function RegisterPage() {
       // Đăng ký xong thì chuyển hướng ngay về trang đăng nhập
       router.push('/login');
     } catch (error: unknown) {
-      const description = typeof error === 'object' && error && 'response' in error
-        ? (error as { response?: { data?: { message?: string } } }).response?.data?.message
-        : undefined;
-      notification.error({ title: 'Đăng ký thất bại', description: description || 'Vui lòng kiểm tra lại thông tin.' });
+      notification.error({ title: 'Đăng ký thất bại', description: getApiErrorMessage(error, 'Vui lòng kiểm tra lại thông tin.') });
     }
   };
 

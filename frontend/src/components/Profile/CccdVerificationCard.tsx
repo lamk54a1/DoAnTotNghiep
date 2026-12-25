@@ -8,6 +8,7 @@ import { authApi } from '../../api/authApi';
 import { IUser } from '../../interfaces/IUser';
 import { saveStoredUser } from '../../utils/authSession';
 import { extractCccdFromImage } from '../../utils/extractCccdFromImage';
+import { getApiErrorMessage } from '../../utils/apiError';
 
 interface CccdVerificationCardProps {
   cccd?: string | null;
@@ -69,6 +70,11 @@ export default function CccdVerificationCard({ cccd, pendingCccd, cccdStatus, on
       notification.success({
         title: 'Xác minh thành công',
         description: res.message,
+      });
+    } catch (error) {
+      notification.error({
+        title: 'Xác minh CCCD thất bại',
+        description: getApiErrorMessage(error, 'Không thể cập nhật CCCD. Vui lòng thử lại.'),
       });
     } finally {
       setSaving(false);
