@@ -33,7 +33,9 @@ const SOURCES = [
     indexUrl: 'https://baonghean.vn/the-thao/slna/',
     hostnames: new Set(['baonghean.vn', 'www.baonghean.vn']),
     imageHostnames: new Set(['baonghean.vn', 'www.baonghean.vn']),
-    articlePath: /^\/the-thao\/slna\/[^/]+/,
+    // Báo Nghệ An đặt bài viết ở URL gốc, ví dụ /ten-bai-viet-103xxxxx.html;
+    // parseArticle vẫn lọc lại nội dung có liên quan đến SLNA.
+    articlePath: /^\/[^/]+-\d+\.html$/,
   },
 ];
 
